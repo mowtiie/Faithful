@@ -39,7 +39,7 @@
     <string name="dialog_title_app_lock">Enable app lock</string>
     <string name="dialog_title_remove_app_lock">Disable app lock?</string>
     <string name="dialog_title_delete_thought">Delete thought?</string>
-    <string name="dialog_message_app_lock">Keep your thoughts to yourself. Turn on app lock with a password to prevent unwanted people at bay.</string>
+    <string name="dialog_message_app_lock">Keep your thoughts to yourself. Turn on app lock with a password to keep unwanted people at bay.</string>
     <string name="dialog_message_delete_thought">You are about to delete this thought, this action cannot be undone.</string>
     <string name="dialog_message_remote_app_lock">You are about to disable app lock, this action may leave your thoughts exposed and unprotected.</string>
 
@@ -56,7 +56,7 @@
     <string name="toast_no_thoughts">No thoughts to export</string>
     <string name="toast_import_successful">Thoughts has been imported</string>
     <string name="toast_export_successful">Thoughts has been exported</string>
-    <string name="snack_bar_permission_notifications">Deadlines requires notification permissions to work.</string>
+    <string name="snack_bar_permission_notifications">Faithful requires notification permissions to work.</string>
 
     <string name="placeholder_thought_timestamp">02/14/2026 1:40 AM</string>
 

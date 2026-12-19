@@ -12,7 +12,7 @@ A private, offline-first Android app I built for someone whose memory works a li
 
 ## 💛 Why I built this
 
-She forgets things fast. Not in a sad way — just the way a busy mind does when it's holding too much at once. Names of songs she wanted to remember, things she wanted to tell me later, the punchline of a joke she just heard. They evaporate.
+She forgets things fast. Not in a sad way — just the way a busy mind does when it's holding too much at once. Names of songs she wanted to remember, things she meant to tell someone later, the punchline of a joke she just heard. They evaporate.
 
 So I built her a place that doesn't. A small Android app where she can dump a thought the second it happens — from a notification tile, a home-screen widget, or the app itself — and find it again whenever she wants. Everything stays on her device. There's no signup, no cloud, no account tied to her name. Just her thoughts, and a soft little interface around them.
 
@@ -51,8 +51,7 @@ I picked Java and XML views over Kotlin and Compose on purpose — it's the stac
 - 📥 **Import from JSON** — restore from a previous backup (duplicate IDs are skipped, not overwritten, so nothing gets destroyed)
 
 ### Little personal touches
-- 🌞 **Time-of-day greeting** on the lock screen — morning, afternoon, evening, and midnight, each with their own line
-- 🥚 **Easter egg** — tap the app version label seven times to trigger a surprise notification with a random message I wrote just for her
+- 🥚 **Easter egg** — tap the app version label seven times for a small surprise
 
 ---
 
@@ -152,7 +151,7 @@ Every entry point lands in the same place. Everything stays on-device.
 3. `LockActivity` runs the entered password through the same PBKDF2 with the stored salt, compares hashes in constant time, and only then routes her back to wherever she was.
 4. The Quick Settings tile and home widget go through `SecureActivity` first, which redirects to the lock screen if needed — no entry point skips the check.
 
-If she enables **Screen Privacy**, every activity gets `FLAG_SECURE` on creation — no screenshots, no recents preview, no screen recording. She can show me her phone without showing me her thoughts.
+If she enables **Screen Privacy**, every activity gets `FLAG_SECURE` on creation — no screenshots, no recents preview, no screen recording.
 
 ---
 
@@ -173,7 +172,7 @@ app/src/main/java/com/mowtiie/faithful/
 │   ├── FaithfulActivity.java      # abstract base: theme + lock + screen privacy
 │   ├── SecureActivity.java        # entry router → MainActivity or LockActivity
 │   ├── MainActivity.java          # thoughts list, search, filter, sort, new-thought dialog
-│   ├── LockActivity.java          # password prompt with time-of-day greeting
+│   ├── LockActivity.java          # password prompt
 │   └── SettingsActivity.java      # preferences + import/export + easter egg
 │
 ├── ui/adapters/
@@ -189,8 +188,7 @@ app/src/main/java/com/mowtiie/faithful/
     ├── SettingUtil.java            # SharedPreferences wrapper
     ├── PasswordUtil.java           # PBKDF2 hash + constant-time verify
     ├── LockUtil.java               # singleton timer for auto-lock
-    ├── DateTimeUtil.java           # pretty + formal timestamp formatting
-    └── NotificationUtil.java       # easter-egg notification + channel setup
+    └── DateTimeUtil.java           # pretty + formal timestamp formatting
 ```
 
 ---
@@ -210,16 +208,16 @@ If you want the Quick Settings tile, long-press the QS panel after install and d
 - How to build a `TileService` so a thought can be captured without even opening the app — and how the `startActivityAndCollapse` API changed in Android 14 (a `PendingIntent` is required now)
 - That `PBKDF2WithHmacSHA1` is good enough for offline-only password protection — *but only* with a per-password random salt and a constant-time hash comparison, otherwise the whole thing is theatre
 - `FLAG_SECURE` is one line and shockingly powerful — it disables screenshots, hides the app from recents, and blocks screen recording all at once
-- How an abstract base activity (`FaithfulActivity`) can centralize cross-cutting concerns (theme, lock check, screen privacy, notification channels) so individual screens stay focused on what they actually do
+- How an abstract base activity (`FaithfulActivity`) can centralize cross-cutting concerns (theme, lock check, screen privacy) so individual screens stay focused on what they actually do
 - That auto-lock works much better as a singleton timestamp (`LockUtil`) than as per-activity timers — one source of truth, no race conditions when she switches between screens
 - How to make `PreferenceFragmentCompat` look and behave like the rest of the app via custom switch widget layouts and Material 3 theming
 - That a JSON import that *skips* duplicates is way safer than one that overwrites — backup-restore should never silently destroy data she's added since the last export
-- Tiny touches — a time-of-day greeting, a hidden notification — carry surprising emotional weight in a personal app
+- Tiny touches, like a hidden easter egg, carry surprising emotional weight in a personal app
 
 ---
 
 ## 👤 Made by
 
-**Her Mowtiie.**
+**Mowtiie.**
 
-Made with 🌷 so she'd never have to remember alone.
+Made with 🌷 for someone who made those days brighter.
